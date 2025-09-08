@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Showcase</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #1f2937; background: #f8fafc; }
+    header { padding: 16px 24px; background: #0f766e; color: #ffffff; }
+    h1 { margin: 0; }
+    main { padding: 24px; }
+    .logo-wrap { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; display: inline-block; }
+    .legend { margin-top: 8px; color: #334155; font-size: 14px; }
+    footer { margin-top: 24px; background: #0b5250; color: #ecfeff; padding: 16px 24px; font-size: 14px; }
+    a { color: #0f766e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Department Showcase</h1>
+  </header>
+  <main>
+    <p>Select a department by clicking its hotspot on the college logo.</p>
+    <div class="logo-wrap">
+      <img 
+        src="https://dummyimage.com/800x200/0f766e/ffffff.png&text=College+Logo" 
+        alt="College Logo with hotspots for CSE, ECE, MECH"
+        width="800" height="200"
+        usemap="#deptmap" />
+      <map name="deptmap">
+        <!-- Left block: CSE -->
+        <area shape="rect" coords="40,40,240,160" href="cse.html" alt="CSE" title="Computer Science & Engineering" />
+        <!-- Middle block: ECE -->
+        <area shape="rect" coords="280,40,520,160" href="ece.html" alt="ECE" title="Electronics & Communication" />
+        <!-- Right block: MECH -->
+        <area shape="rect" coords="560,40,760,160" href="mech.html" alt="MECH" title="Mechanical Engineering" />
+      </map>
+    </div>
+    <p class="legend">Hotspots: CSE (left), ECE (center), MECH (right). Click to view details.</p>
+  </main>
+  <footer>
+    <div>&copy; <span id="year"></span> Department Showcase. All rights reserved.</div>
+    <div><a href="../index.html">Back to Main WEB LAB</a></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+

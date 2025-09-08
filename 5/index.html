@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Internal CSS: form container background, borders, alignment */
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f1f5f9; color: #0f172a; }
+    .page-wrap { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
+    .card { width: 100%; max-width: 520px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08); padding: 20px; }
+    .header { margin-bottom: 12px; text-align: center; }
+    .header h1 { margin: 0; font-size: 22px; }
+    form { display: grid; gap: 12px; }
+    .row { display: grid; gap: 8px; }
+    .actions { display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="card">
+      <div class="header">
+        <h1>Student Registration</h1>
+      </div>
+      <form>
+        <div class="row">
+          <label for="name" style="color:#0f766e; font-size:14px;">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your full name" required />
+        </div>
+        <div class="row">
+          <label for="email" style="color:#0f766e; font-size:14px;">Email</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" required />
+        </div>
+        <div class="row">
+          <label for="dept" style="color:#0f766e; font-size:14px;">Department</label>
+          <select id="dept" name="dept" required>
+            <option value="">Select department</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+            <option>IT</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="roll" style="color:#0f766e; font-size:14px;">Roll Number</label>
+          <input id="roll" name="roll" type="text" placeholder="e.g., CS101" required />
+        </div>
+        <div class="row">
+          <label for="dob" style="color:#0f766e; font-size:14px;">Date of Birth</label>
+          <input id="dob" name="dob" type="date" required />
+        </div>
+        <div class="actions">
+          <button type="submit">Register</button>
+          <button type="reset" class="secondary">Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
+

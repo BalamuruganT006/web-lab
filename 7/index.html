@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal Registration</title>
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f8fafc;color:#0f172a}
+    .wrap{max-width:480px;margin:24px auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px}
+    h1{margin:0 0 10px 0;font-size:20px;color:#0b5250}
+    form{display:grid;gap:10px}
+    label{font-size:14px;color:#0f766e}
+    input{padding:8px 10px;border:1px solid #94a3b8;border-radius:6px}
+    button{padding:10px 14px;border:1px solid #0f766e;background:#0f766e;color:#fff;border-radius:6px;cursor:pointer}
+    button:hover{background:#115e59}
+    #msg{font-size:14px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Student Portal Registration</h1>
+    <form id="f">
+      <div><label for="name">Full Name</label><input id="name" type="text" /></div>
+      <div><label for="email">Email</label><input id="email" type="email" /></div>
+      <div><label for="pwd">Password</label><input id="pwd" type="password" /></div>
+      <div><label for="mob">Mobile Number</label><input id="mob" type="text" maxlength="10" /></div>
+      <button type="submit">Register</button>
+      <div id="msg"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById('f').addEventListener('submit',function(e){
+      e.preventDefault();
+      var nameInput=document.getElementById('name');
+      var emailInput=document.getElementById('email');
+      var pwdInput=document.getElementById('pwd');
+      var mobInput=document.getElementById('mob');
+      var n=nameInput.value.trim(), m=emailInput.value.trim(), p=pwdInput.value.trim(), b=mobInput.value.trim();
+      var ok=n&&m&&p&&b; if(!ok){ show('Please fill all fields', false); return; }
+      var em=/^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(m);
+      var ph=/^\d{10}$/.test(b);
+      if(!em){ show('Invalid email format', false); return; }
+      if(!ph){ show('Mobile must be 10 digits', false); return; }
+      show('Registration Successful', true); this.reset();
+    });
+    function show(t, success)
+     {
+          var el=document.getElementById('msg'); 
+          el.textContent=t; 
+          el.style.color= success?'#166534':'#b91c1c';
+         }
+  </script>
+</body>
+</html>
+
+

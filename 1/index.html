@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tourist Information System</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #1a1a1a; background: #f8fafc; }
+    header { background: #0f766e; color: white; padding: 16px 24px; }
+    main { padding: 24px; }
+    h1 { margin: 0 0 8px 0; font-weight: 700; }
+    p.lead { margin-top: 0; color: #113a37; }
+    .map-wrapper { margin: 24px 0; overflow-x: auto; }
+    .legend { margin-top: 8px; color: #334155; font-size: 14px; }
+    footer { margin-top: 24px; background: #0b5250; color: #ecfeff; padding: 16px 24px; font-size: 14px; }
+    a { color: #0f766e; }
+  </style>
+  <!-- Note: Image map coordinates assume 1280x640 intrinsic size -->
+</head>
+<body>
+  <header>
+    <h1>Tourist Information System</h1>
+    <p class="lead">Explore countries by clicking the hotspots on the world map.</p>
+  </header>
+  <main>
+    <div class="map-wrapper">
+      <img 
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/1280px-World_map_-_low_resolution.svg.png" 
+        alt="World map with hotspots for USA, India, and Japan" 
+        width="1280" height="640"
+        usemap="#worldmap"
+      />
+
+      <map name="worldmap">
+        <!-- USA (continental) -->
+        <area shape="circle" coords="288,222,60" href="usa.html" alt="USA" title="United States of America" />
+        <!-- India -->
+        <area shape="circle" coords="903, 287 ,35" href="india.html" alt="India" title="India" />
+        <!-- Japan -->
+        <area shape="circle" coords="1107,201,28" href="japan.html" alt="Japan" title="Japan" />
+      </map>
+    </div>
+    <p class="legend">Hotspots: USA, India, Japan. Click a region to view details.</p>
+  </main>
+  <footer>
+    <div>&copy; <span id="year"></span> Tourist Information System. All rights reserved.</div>
+    <div>Contact: <a href="mailto:info@tourist-info.example">info@tourist-info.example</a></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Helper: show image-map coordinates on mouse move and click (for adjusting hotspots)
+    (function() {
+      var img = document.querySelector('img[usemap="#worldmap"]');
+      if (!img) return;
+      var badge = document.createElement('div');
+      badge.id = 'coord-badge';
+      badge.style.position = 'fixed';
+      badge.style.right = '12px';
+      badge.style.bottom = '12px';
+      badge.style.padding = '8px 10px';
+      badge.style.background = 'rgba(0,0,0,0.7)';
+      badge.style.color = '#fff';
+      badge.style.font = '12px Arial, sans-serif';
+      badge.style.borderRadius = '6px';
+      badge.style.zIndex = '9999';
+      badge.textContent = 'coords: - , - (click map)';
+      document.body.appendChild(badge);
+
+      function toIntrinsic(clientX, clientY) {
+        var rect = img.getBoundingClientRect();
+        var relX = (clientX - rect.left) / rect.width;
+        var relY = (clientY - rect.top) / rect.height;
+        var x = Math.round(relX * 1280);
+        var y = Math.round(relY * 640);
+        return { x: x, y: y };
+      }
+
+      img.addEventListener('mousemove', function(e) {
+        var p = toIntrinsic(e.clientX, e.clientY);
+        badge.textContent = 'coords: ' + p.x + ', ' + p.y + ' (click to copy)';
+      });
+      img.addEventListener('click', function(e) {
+        var p = toIntrinsic(e.clientX, e.clientY);
+        var text = p.x + ',' + p.y;
+        try {
+          navigator.clipboard.writeText(text);
+          badge.textContent = 'copied: ' + text + ' (radius ~ 28-60)';
+        } catch (err) {
+          badge.textContent = 'coords: ' + text + ' (copy failed)';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+

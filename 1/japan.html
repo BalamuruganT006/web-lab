@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan - Tourist Information</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #1a1a1a; background: #f8fafc; }
+    header { background: #0f766e; color: white; padding: 16px 24px; }
+    main { padding: 24px; }
+    h1 { margin: 0 0 8px 0; font-weight: 700; }
+    section { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    footer { margin-top: 24px; background: #0b5250; color: #ecfeff; padding: 16px 24px; font-size: 14px; }
+    a { color: #0f766e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Japan</h1>
+    <p>Discover the culture, landmarks, and highlights of Japan.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Capital</h2>
+      <p>Tokyo</p>
+    </section>
+    <section>
+      <h2>Famous Places</h2>
+      <ul>
+        <li>Mount Fuji</li>
+        <li>Kyoto Temples and Shrines (Fushimi Inari, Kiyomizu-dera)</li>
+        <li>Arashiyama Bamboo Grove</li>
+        <li>Himeji Castle</li>
+        <li>Hiroshima Peace Memorial Park</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Culture</h2>
+      <p>
+        Japan harmonizes tradition and modernity, from tea ceremonies and kimono to anime and advanced technology. Seasonal festivals, cuisine like sushi and ramen, and meticulous design aesthetics are central to daily life.
+      </p>
+    </section>
+    <p><a href="index.html">&#8592; Back to World Map</a></p>
+  </main>
+  <footer>
+    <div>&copy; <span id="year"></span> Tourist Information System. All rights reserved.</div>
+    <div>Contact: <a href="mailto:info@tourist-info.example">info@tourist-info.example</a></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

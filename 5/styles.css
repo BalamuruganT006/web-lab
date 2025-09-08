@@ -1,0 +1,42 @@
+/* External CSS: inputs, buttons, headings and pseudo-classes */
+h1 { color: #0b5250; }
+
+input, select {
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  outline: none;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* Pseudo-class: focus */
+input:focus, select:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25);
+  background: #ffffff;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+button.secondary {
+  background: #64748b;
+  border-color: #64748b;
+}
+
+/* Pseudo-class: hover + active */
+button:hover { background: #115e59; border-color: #0b5250; }
+button.secondary:hover { background: #475569; border-color: #475569; }
+button:active { transform: translateY(1px); }
+
+

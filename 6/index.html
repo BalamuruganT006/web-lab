@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Event Registration</title>
+  <style>
+    body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f8fafc; color:#0f172a; }
+    .wrap { max-width: 520px; margin: 24px auto; background:#ffffff; border:1px solid #e2e8f0; border-radius: 10px; padding:16px; }
+    h1 { margin: 0 0 12px 0; font-size: 20px; color:#0b5250; }
+    form { display:grid; gap:10px; }
+    .row { display:grid; gap:6px; }
+    label { font-size: 14px; color:#0f766e; }
+    input[type=text], select { padding:8px 10px; border:1px solid #94a3b8; border-radius:6px; }
+    fieldset { border:1px solid #e2e8f0; border-radius:8px; padding:10px; }
+    legend { font-size: 13px; color:#334155; }
+    .actions { display:flex; gap:8px; }
+    button { padding:10px 14px; border:1px solid #0f766e; background:#0f766e; color:#fff; border-radius:6px; cursor:pointer; }
+    button:hover { background:#115e59; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>College Event Registration</h1>
+    <form id="evtForm">
+      <div class="row">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required />
+      </div>
+      <div class="row">
+        <label for="roll">Roll Number</label>
+        <input id="roll" name="roll" type="text" required />
+      </div>
+      <fieldset>
+        <legend>Gender</legend>
+        <label><input type="radio" name="gender" value="Male" required /> Male</label>
+        <label><input type="radio" name="gender" value="Female" /> Female</label>
+        <label><input type="radio" name="gender" value="Other" /> Other</label>
+      </fieldset>
+      <fieldset>
+        <legend>Interests</legend>
+        <label><input type="checkbox" name="interests" value="Coding" /> Coding</label>
+        <label><input type="checkbox" name="interests" value="Sports" /> Sports</label>
+        <label><input type="checkbox" name="interests" value="Music" /> Music</label>
+      </fieldset>
+      <div class="row">
+        <label for="dept">Department</label>
+        <select id="dept" name="dept" required>
+          <option value="">Select</option>
+          <option>CSE</option>
+          <option>ECE</option>
+          <option>MECH</option>
+          <option>CIVIL</option>
+          <option>IT</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+  <script>
+    document.getElementById('evtForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you for registering!');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
+

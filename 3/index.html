@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimal Navigation Demo</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #0f172a; }
+    /* Small, minimal nav (fixed for wider compatibility) */
+    nav { position: fixed; top: 0; left: 0; right: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 8px 12px; z-index: 10; }
+    nav a { margin-right: 12px; text-decoration: none; color: #0f172a; padding: 4px 6px; border-radius: 4px; }
+    nav a:hover { background: #0ea5a4; color: #ffffff; text-decoration: underline; }
+    main { padding: 16px 12px; line-height: 1.6; margin-top: 44px; }
+    section { padding: 40px 0; min-height: 50vh; }
+    h2 { margin: 0 0 8px 0; font-size: 18px; }
+    p { margin: 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#home" title="Go to Home Page">Home</a>
+    <a href="#about" title="Learn About Us">About</a>
+    <a href="#contact" title="Get in Touch">Contact</a>
+  </nav>
+  <main>
+    <section id="home">
+      <h2>Home</h2>
+      <p>Welcome to our minimal single-page demo.</p>
+    </section>
+    <section id="about">
+      <h2>About</h2>
+      <p>We build simple, clean web pages with smooth in-page navigation.</p>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+    </section>
+  </main>
+</body>
+</html>
+
+
